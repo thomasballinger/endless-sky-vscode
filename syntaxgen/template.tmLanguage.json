@@ -3,119 +3,147 @@
 	"name": "Endless Sky data",
 	"patterns": [
 		{
-			"include": "#comments"
+			"name": "comment.line.number-sign.endlesssky",
+			"match": "#.*"
 		},
 		{
-			"include": "#topLevelKeywords"
+			"include": "#requireEvent"
 		},
 		{
 			"include": "#requireLabel"
 		},
 		{
-			"include": "#keywordsGenerated"
+			"include": "#requireKeyValue"
 		},
 		{
-			"include": "#doubleQuoteStrings"
+			"include": "#requireKey"
 		},
 		{
-			"include": "#backtickStrings"
+			"include": "#requireValue"
 		},
 		{
-			"include": "#numbers"
+			"name": "keyword.operator.word.endlesssky",
+			"match": "(?<=\t)(and|or)$"
 		},
 		{
-			"include": "#operators"
+			"name": "keyword.control.flow.endlesssky",
+			"match": "(?<=\t)(choice)$"
+		},
+		{
+			"name": "keyword.endlesssky",
+			"match": "\\b(random)\\b"
+		},
+		{
+			"include": "#events"
+		},
+		{
+			"include": "#attributes"
+		},
+		{
+			"include": "#keywords"
+		},
+		{
+			"name": "string.quoted.double.endlesssky",
+			"begin": "\"",
+			"end": "\"",
+			"patterns": [{ "include": "#substitution" }, { "include": "#escape" }]
+		},
+		{
+			"name": "string.quoted.backtick.endlesssky",
+			"begin": "`",
+			"end": "`",
+			"patterns": [{ "include": "#substitution" }, { "include": "#escape" }]
+		},
+		{
+			"name": "constant.numeric.hex.endlesssky",
+			"match": "\\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\b"
+		},
+		{
+			"name": "constant.numeric.decimal.endlesssky",
+			"match": "(?<=[^a-zA-Z])-?(([0-9]*[.][0-9]+)|([0-9]+))"
+		},
+		{
+			"name": "punctuation.section.parens.begin.bracket.round.endlesssky",
+			"match": "[)]"
+		},
+		{
+			"name": "punctuation.section.parens.end.bracket.round.endlesssky",
+			"match": "[(]"
+		},
+		{
+			"name": "keyword.operator.comparison.endlesssky",
+			"match": "[<>]\\??=?"
+		},
+		{
+			"name": "keyword.operator.assignment.compound.endlesssky",
+			"match": "[+-]="
+		},
+		{
+			"name": "keyword.operator.assignment.endlesssky",
+			"match": "="
+		},
+		{
+			"name": "keyword.operator.decrement.endlesssky",
+			"match": "--"
+		},
+		{
+			"name": "keyword.operator.increment.endlesssky",
+			"match": "[+][+]"
+		},
+		{
+			"name": "keyword.operator.arithmetic.endlesssky",
+			"match": "[*/+-]"
 		}
 	],
 	"repository": {
-		"topLevelKeywords": {
-			"patterns": [
-				{
-					"name": "keyword.control.endlesssky",
-					"match": "^(color|conversation|effect|event|fleet|galaxy|government|hazard|interface|minable|mission|outfit|outfitter|person|phrase|planet|ship|shipyard|start|system|test-data|test|trade|landing message|star|news|rating|category|tip)\\b"
-				}
-			]
+		"escape": {
+			"name": "constant.character.escape.endlesssky",
+			"match": "\\\\."
 		},
-		"comments": {
-			"name": "comment.line.number-sign",
-			"match": "#.*"
+		"requireEvent": {
+			"match": "(?<=\t)(on|to) (\".+?\"|\\S+)",
+			"captures": {
+				"1": { "name": "keyword.control.endlesssky" },
+				"2": { "name": "support.function.event-handler.endlesssky" }
+			}
+		},
+		"requireKey": {
+			"match": "(?<=\t)(add|remove) (\".+?\"|\\S+)",
+			"captures": {
+				"1": { "name": "keyword.control.endlesssky" },
+				"2": { "name": "meta.object-literal.key.endlesssky" }
+			}
+		},
+		"requireKeyValue": {
+			"match": "(?<=\t)(give|take) (\".+?\"|\\S+) (?=[\"`a-zA-Z])",
+			"captures": {
+				"1": { "name": "keyword.control.endlesssky" },
+				"2": { "name": "meta.object-literal.key.endlesssky" }
+			}
 		},
 		"requireLabel": {
 			"match": "(?<=\t)(goto|label|branch) (\".+?\"|\\S+)",
 			"captures": {
-				"1": {
-					"name": "keyword.control.endlesssky"
-				},
-				"2": {
-					"name": "variable"
-				}
+				"1": { "name": "keyword.control.flow.endlesssky" },
+				"2": { "name": "entity.name.label.endlesssky" }
 			}
 		},
-		"doubleQuoteStrings": {
-			"name": "string.quoted.double.endlesssky",
-			"begin": "\"",
-			"end": "\"",
-			"patterns": [
-				{
-					"name": "constant.character.escape.endlesssky",
-					"match": "(<)(.*?)(>)",
-					"captures": {
-						"0": {
-							"name": "meta.bold.example"
-						},
-						"1": {
-							"name": "punctuation.definition.bold.example"
-						},
-						"2": {
-							"name": "markup.bold.example"
-						},
-						"3": {
-							"name": "punctuation.definition.bold.example"
-						}
-					}
-				},
-				{
-					"name": "constant.character.escape.endlesssky",
-					"match": "\\\\."
-				}
-			]
+		"requireValue": {
+			"match": "(?<=\t)(clear|has|not|set) ([a-z-]+ )?(?=[\"`a-zA-Z])",
+			"captures": {
+				"1": { "name": "keyword.control.endlesssky" },
+				"2": { "name": "meta.object-literal.key.endlesssky" }
+			}
 		},
-		"backtickStrings": {
-			"name": "string.quoted.double.endlesssky",
-			"begin": "`",
-			"end": "`",
-			"patterns": [
-				{
-					"name": "constant.character.escape.endlesssky",
-					"match": "(<)(.*?)(>)",
-					"captures": {
-						"0": {
-							"name": "meta.bold.example"
-						},
-						"1": {
-							"name": "punctuation.definition.bold.example"
-						},
-						"2": {
-							"name": "markup.bold.example"
-						},
-						"3": {
-							"name": "punctuation.definition.bold.example"
-						}
-					}
-				},
-				{
-					"name": "constant.character.escape.endlesssky",
-					"match": "\\\\."
-				}
-			]
-		},
-		"numbers": {
-			"name": "constant.numeric",
-			"match": "[-]?(([0-9]*[.][0-9]+)|([0-9]+))"
-		},
-		"operators": {
-			"name": "keyword.operator",
-			"match": "([=]|[+][=]|[-][=]|[+][+]|[-][-]|[<]|[>])"
+		"substitution": {
+			"name": "meta.generic.endlesssky",
+			"match": "(<)([a-zA-Z0-9 -]*?)(>)",
+			"captures": {
+				"0": { "name": "meta.bold.endlesssky" },
+				"1": { "name": "punctuation.definition.bold.endlesssky" },
+				"2": { "name": "markup.bold.endlesssky" },
+				"3": { "name": "punctuation.definition.bold.endlesssky" }
+			}
 		}
 	},
 	"scopeName": "source.endlesssky"

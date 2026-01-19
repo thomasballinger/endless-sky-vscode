@@ -3,125 +3,171 @@
 	"name": "Endless Sky data",
 	"patterns": [
 		{
-			"include": "#comments"
+			"name": "comment.line.number-sign.endlesssky",
+			"match": "#.*"
 		},
 		{
-			"include": "#topLevelKeywords"
+			"include": "#requireEvent"
 		},
 		{
 			"include": "#requireLabel"
 		},
 		{
-			"include": "#keywordsGenerated"
+			"include": "#requireKeyValue"
 		},
 		{
-			"include": "#doubleQuoteStrings"
+			"include": "#requireKey"
 		},
 		{
-			"include": "#backtickStrings"
+			"include": "#requireValue"
 		},
 		{
-			"include": "#numbers"
+			"name": "keyword.operator.word.endlesssky",
+			"match": "(?<=\t)(and|or)$"
 		},
 		{
-			"include": "#operators"
+			"name": "keyword.control.flow.endlesssky",
+			"match": "(?<=\t)(choice)$"
+		},
+		{
+			"name": "keyword.endlesssky",
+			"match": "\\b(random)\\b"
+		},
+		{
+			"include": "#events"
+		},
+		{
+			"include": "#attributes"
+		},
+		{
+			"include": "#keywords"
+		},
+		{
+			"name": "string.quoted.double.endlesssky",
+			"begin": "\"",
+			"end": "\"",
+			"patterns": [{ "include": "#substitution" }, { "include": "#escape" }]
+		},
+		{
+			"name": "string.quoted.backtick.endlesssky",
+			"begin": "`",
+			"end": "`",
+			"patterns": [{ "include": "#substitution" }, { "include": "#escape" }]
+		},
+		{
+			"name": "constant.numeric.hex.endlesssky",
+			"match": "\\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\b"
+		},
+		{
+			"name": "constant.numeric.decimal.endlesssky",
+			"match": "(?<=[^a-zA-Z])-?(([0-9]*[.][0-9]+)|([0-9]+))"
+		},
+		{
+			"name": "punctuation.section.parens.begin.bracket.round.endlesssky",
+			"match": "[)]"
+		},
+		{
+			"name": "punctuation.section.parens.end.bracket.round.endlesssky",
+			"match": "[(]"
+		},
+		{
+			"name": "keyword.operator.comparison.endlesssky",
+			"match": "[<>]\\??=?"
+		},
+		{
+			"name": "keyword.operator.assignment.compound.endlesssky",
+			"match": "[+-]="
+		},
+		{
+			"name": "keyword.operator.assignment.endlesssky",
+			"match": "="
+		},
+		{
+			"name": "keyword.operator.decrement.endlesssky",
+			"match": "--"
+		},
+		{
+			"name": "keyword.operator.increment.endlesssky",
+			"match": "[+][+]"
+		},
+		{
+			"name": "keyword.operator.arithmetic.endlesssky",
+			"match": "[*/+-]"
 		}
 	],
 	"repository": {
-		"keywordsGenerated": {
-			"patterns": [{
-				"name": "keyword.control.endlesssky",
-				"match": "(?<=\\t| )((\"(active cooling|afterburner effect|afterburner energy|afterburner fuel|afterburner heat|afterburner thrust|asteroid scan power|atmosphere scan|attitude toward|blast radius|burst count|burst reload|capture attack|capture defense|cargo scan power|cargo scan speed|cargo space|cloaking energy|cloaking fuel|cooling energy|cooling inefficiency|core crystal|crew attack|crew defense|crystal projector|depleted shield delay|die effect|display name|disruption damage|energy capacity|energy consumption|energy generation|engine capacity|final explode|fire effect|firing energy|firing force|firing fuel|firing heat|firing hull|flare sound|flare sprite|fleeing uninterested|flotsam sprite|force protection|frame rate|friendly disabled hail|friendly hail|fuel capacity|gun ports|hardpoint offset|hardpoint sprite|heat damage|heat dissipation|heat generation|heat protection|hit effect|hit force|hostile disabled hail|hostile hail|hull damage|hull energy|hull heat|hull repair|hull repair rate|infrared tracking|ion damage|ion resistance|jump drive|jump fuel|jump speed|live effect|missile strength|never disabled|no repeat|optical tracking|outfit scan power|outfit scan speed|outfit space|penalty for|player reputation|quantum keystone|radar jamming|radar tracking|random angle|random frame rate|random lifetime|random spin|random velocity|range override|remnant node|reputation with|required crew|required reputation|reverse engine|reverse flare sound|reverse flare sprite|reverse thrust|reverse thrusting energy|reverse thrusting heat|scan cargo|scan interference|scan outfits|scram drive|shield damage|shield energy|shield generation|shield generation multiplier|shield heat|shooting star|slowing resistance|solar collection|spinal mount|steering engine|steering flare sound|steering flare sprite|tactical scan power|threshold percentage|thrusting energy|thrusting heat|tracker capacity|trigger radius|turning energy|turning heat|turret mounts|turret turn|velocity scale|visited planet|weapon capacity)\")|((?<optionalquote>\"?)(abort|acceleration|accept|accompany|account|action|active|add|align|ammo|anchor|and|angle|anti-missile|appeasing|apply|arrival|assert|assist|assisting|asteroids|atrocity|attributes|automaton|autosave|back|bar|bay|belt|blocked|board|boarding|box|branch|bribe|bribe|bunks|button|call|capture|cargo|category|center|choice|clear|clearance|cloak|color|colored|command|commodities|commodity|complete|confusion|contents|conversation|cooling|cost|coward|credits|crew|date|day|deadline|decline|defer|description|despawn|destination|destroy|dialog|die|dimensions|disable|disables|distance|drag|engine|enter|entering|escort|evade|event|explode|fail|fighers|fighters|fine|fine|flame|fleet|forbearing|frequency|from|fuel|galaxy|gaslining|give|goto|government|gun|habitable|harvests|has|hazard|haze|help|heroic|homing|hover|hull|hyperdrive|icon|if|illegal|image|inaccuracy|infiltrating|inject|input|installable|interest|invisible|job|jump|key|kill|label|landing|landscape|language|launch|leak|left|licenses|lifetime|link|load|location|log|map|mass|message|middle|minables|mining|minor|month|mortgage|music|mute|name|names|navigate|near|neighbor|nemesis|never|next|not|noun|npc|object|offer|offset|on|opportunistic|or|outfit|outfits|outfitter|outfitters|outline|over|pad|parallel|partial|passengers|payload|payment|period|personality|phasing|phrase|piercing|pilot|planet|plunders|plural|point|pos|power|principal|priority|provoke|raid|ramscoop|random|reload|remove|repeat|replace|require|right|ring|safe|save|scene|score|security|sequence|set|shields|ship|shipyard|show|size|sound|source|spaceport|spawn|sprite|status|staying|stealth|stopover|stream|string|submunition|surveillance|swizzle|system|term|test-data|threshold|thrust|thumbnail|timid|to|trade|travel|tribute|truncate|turn|turret|uncapturable|unconstrained|under|unlink|unplunderable|unvisit|value|variant|velocity|vindictive|visible|visit|visited|waiting|watchdog|waypoint|weapon|width|wind|word|year|zoom)\\b\\k<optionalquote>))" 
-			}]
-		},
-		"topLevelKeywords": {
+		"events": {
 			"patterns": [
 				{
-					"name": "keyword.control.endlesssky",
-					"match": "^(color|conversation|effect|event|fleet|galaxy|government|hazard|interface|minable|mission|outfit|outfitter|person|phrase|planet|ship|shipyard|start|system|test-data|test|trade|landing message|star|news|rating|category|tip)\\b"
+					"name": "support.function.event-handler.endlesssky",
+					"match": "(?<=\\t| )((\"(?:scan cargo|scan outfits)\")|((?<optionalquote>\"?)(?:abort|accept|assist|atrocity|autosave|board|capture|complete|deactivation|decline|defer|despawn|destroy|die|disable|encounter|enter|fail|kill|launch|never|offer|provoke|scan|timeup|visit|access|bribe|recharge|service)\\b\\k<optionalquote>))"
 				}
 			]
 		},
-		"comments": {
-			"name": "comment.line.number-sign",
-			"match": "#.*"
+		"keywords": {
+			"patterns": [
+				{
+					"name": "meta.object-literal.key.endlesssky",
+					"match": "(?<=\\t| |^)((\"(?:activation requirements|active cooling|afterburner effect|afterburner energy|afterburner fuel|afterburner heat|afterburner shields|afterburner thrust|anchor point|asteroid mount|asteroid mount 4|asteroid mount am|asteroid mount jd|asteroid mount small|asteroid scan efficiency|asteroid scan power|atmosphere scan|attitude toward|available job|blast radius|bribe threshold|burn damage|burn protection|burst count|burst reload|capture attack|capture defense|cargo scan efficiency|cargo scan power|cargo scan speed|cargo space|cloak phasing|cloaked communication|cloaked scanning|cloaked shield permeability|cloaking energy|cloaking fuel|combat rating|constant strength|cooling energy|cooling inefficiency|core crystal|corrosion damage|corrosion resistance|crew attack|crew defense|crew equivalent|crystal projector|custom penalties for|damage dropoff|death sentence|default attitude|delayed hull repair rate|delayed shield energy|delayed shield generation|delayed shield heat|depleted shield delay|die effect|disabled recovery time|discharge damage|discharge protection|display name|disruption damage|disruption protection|drag reduction|drop rate|dropoff modifier|energy capacity|energy consumption|energy damage|energy generation|energy protection|engine capacity|environmental effect|fade out|final explode|fire effect|firelight missile capacity|firing energy|firing force|firing fuel|firing heat|firing hull|firing ion|firing shields|flagship index|flare sound|flare sprite|fleet depreciation|flotsam chance|flotsam sprite|force protection|foreign penalties for|frame rate|frame time|friendly disabled hail|friendly hail|fuel capacity|fuel damage|fuel generation|gun ports|hardpoint offset|hardpoint sprite|heat capacity|heat damage|heat dissipation|heat generation|heat protection|hit effect|hit force|hostile disabled hail|hostile hail|hull damage|hull energy|hull energy multiplier|hull heat|hull protection|hull repair|hull repair energy|hull repair multiplier|hull repair rate|inertia reduction|infrared tracking|ion damage|ion protection|ion resistance|jump drive|jump effect|jump fuel|jump range|jump speed|landing message|launch effect|live effect|magnetic nozzle|map coloring|map zoom|marked event changes today|minable damage|minelayer capacity|missile strength|multimodal armor|nanite upgrades|never disabled|no repeat|operating costs|optical jamming|optical tracking|outfit scan efficiency|outfit scan power|outfit scan speed|outfit space|overheat damage rate|overheat damage threshold|penalty for|penetration count|piercer capacity|piercing protection|planet bribe acceptance hail|planet bribe rejection hail|player reputation|previous system|provoked on scan|quantum keystone|radar jamming|radar tracking|random angle|random frame rate|random hull|random lifetime|random spin|random start frame|random velocity|range override|reactor upgrades|relative firing shields|relative hull damage|relative shield damage|relay upgrades|remnant node|repair delay|reputation with|require outfits|required crew|required reputation|reverse engine|reverse flare sound|reverse flare sprite|reverse thrust|reverse thrusting energy|reverse thrusting heat|scan cargo|scan interference|scan outfits|scram drive|scramble protection|scramble resistance|scrambling damage|scrambling resistance|self destruct|send untranslated hails|separate possible|shield connection point|shield damage|shield delay|shield energy|shield energy multiplier|shield fuel|shield generation|shield generation multiplier|shield heat|shield protection|ship bribe acceptance hail|ship bribe rejection hail|shooting star|slowing damage|slowing protection|slowing resistance|solar cell|solar collection|solar heat|sort ascending |sort descending|sort type|sound category|spike capacity|spinal mount|split range|star tail capacity|start frame|steering engine|steering flare sound|steering flare sprite|stock depreciation|system entry method|tactical scan efficiency|tactical scan power|target effect|threshold percentage|throttle control|thrusting energy|thrusting fuel|thrusting heat|tracker capacity|tractor beam|travel destination|travel restrictions|tribute received|trigger radius|triggered actions|turning energy|turning heat|turret mounts|turret turn|velocity override|velocity scale|visited planet|weapon capacity|with outfits)\")|((?<optionalquote>\"?)(?:acceleration|accompany|account|action|actions|active|add|addend|align|alignment|alpha|ammo|anchor|angle|anti-missile|appeasing|apply|arc|arrival|assert|assisting|asteroids|atrocities|attributes|automaton|back|bar|bay|belt|blocked|blue|boarding|box|branch|bribe|bunks|button|call|cargo|category|center|changes|clearance|cloak|cluster|collapsed|color|colored|command|commodities|commodity|conditions|confusion|contents|conversation|cooling|cost|count|coward|credits|crew|daring|date|day|deadline|debt|delay|description|destination|dialog|dimensions|disables|distance|drag|duration|economy|effect|elapsed|end|enforces|engine|entering|escort|evade|event|exclusive:|explode|facing|fighers|fighters|fill|fine|flame|fleeing|fleet|flippable|forbearing|formation|frequency|from|frugal|fuel|galaxy|gimbal|government|gravitational|green|groups|gun|habitable|harvested|harvests|hazard|haze|help|heroic|history|homing|hover|hull|hunting|hyperdrive|icon|id|idle|if|illegal|illegals|image|inaccuracy|inactive|index|infiltrating|inject|input|inscrutable|installable|interest|interface|invisible|job|jump|key|landing|landscape|language|launching|leading|leak|left|licenses|lifetime|line|lingering|link|list|load|location|log|logbook|map|mappable|mark|mass|max|merciful|message|middle|min|minable|minables|mining|minor|mission|month|mortgage|multiplier|music|mute|name|names|navigate|near|neighbor|nemesis|news|next|non-blocking|none|noun|npc|object|offset|opportunistic|outfit|outfits|outfitter|outfitters|outline|over|pacifist|pad|parallel|parked|partial|passengers|payload|payment|peaceful|period|person|personality|phasing|phrase|piercing|pilot|planet|playtime|plugins|plunders|plural|point|pointer|port|pos|position|positions|power|principal|priority|prospecting|purchases|quiet|raid|ramming|ramscoop|random|range|rating|recharges|red|reload|remove|repeat|replace|reputation|require|restricted|reversed|rewind|right|ring|rotatable|safe|save|scale|scene|score|secretive|security|sequence|series|services|shields|ship|shipyard|show|size|sound|source|spaceport|spawn|sprite|star|start|status|staying|stealth|stock|stopover|storage|stream|strength|string|submunition|substitutions|succeed|surveillance|swarming|swizzle|system|system-wide|target|term|test-data|test|text|threshold|thrust|thumbnail|timer|timid|tip|toughness|tracking|trade|travel|tribute|truncate|trusted|turn|turret|uncapturable|uncloaked|unconstrained|under|uninterested|unique|universal|unlink|unmark|unplunderable|unvisit|uuid|value|variant|velocity|vindictive|visible|visited|waiting|watchdog|waypoint|weapon|width|wind|word|wormhole|year|zoom|zooms)\\b\\k<optionalquote>))(?= |$)"
+				}
+			]
+		},
+		"attributes": {
+			"patterns": [
+				{
+					"name": "variable.other.endlesssky",
+					"match": "(?<=^| |\\t)((\"(?:requires )?(?:aberrant siege|avgi core|avgi diaspora|bold tourism|coalition station|core pirate|dirt belt|gas giant|gegno quarg|hai quarg|hai tourism|hai: human presence|human quarg|human tourism|ice giant|ice moon|near earth|north pirate|quantum keystone|remnant primary|south pirate|tangled shroud|twilight guard|whispering void)\")|((?<optionalquote>\"?)(?:academy|antecessor|arach|avgi|bunrodea|ccor|core|deep|desert|education|factory|farming|fishing|folklore|forest|frontier|frozen|gaslining|gegno|guild|hai|heliarch|human|ka'het|ka'sei|kimek|korath|lava|longcows|manufacturing|medical|mereti|military|mining|moon|north|oil|paradise|pirate|predecessor|quarg|religious|remnant|research|retirement|rich|rim|ringworld|saryd|scin|sestor|shipping|south|station|successor|telescope|tourism|uninhabited|urban|vi|volcanic|waterlining|wealthy)\\b\\k<optionalquote>))(?=$| )"
+				}
+			]
+		},
+		"escape": {
+			"name": "constant.character.escape.endlesssky",
+			"match": "\\\\."
+		},
+		"requireEvent": {
+			"match": "(?<=\t)(on|to) (\".+?\"|\\S+)",
+			"captures": {
+				"1": { "name": "keyword.control.endlesssky" },
+				"2": { "name": "support.function.event-handler.endlesssky" }
+			}
+		},
+		"requireKey": {
+			"match": "(?<=\t)(add|remove) (\".+?\"|\\S+)",
+			"captures": {
+				"1": { "name": "keyword.control.endlesssky" },
+				"2": { "name": "meta.object-literal.key.endlesssky" }
+			}
+		},
+		"requireKeyValue": {
+			"match": "(?<=\t)(give|take) (\".+?\"|\\S+) (?=[\"`a-zA-Z])",
+			"captures": {
+				"1": { "name": "keyword.control.endlesssky" },
+				"2": { "name": "meta.object-literal.key.endlesssky" }
+			}
 		},
 		"requireLabel": {
 			"match": "(?<=\t)(goto|label|branch) (\".+?\"|\\S+)",
 			"captures": {
-				"1": {
-					"name": "keyword.control.endlesssky"
-				},
-				"2": {
-					"name": "variable"
-				}
+				"1": { "name": "keyword.control.flow.endlesssky" },
+				"2": { "name": "entity.name.label.endlesssky" }
 			}
 		},
-		"doubleQuoteStrings": {
-			"name": "string.quoted.double.endlesssky",
-			"begin": "\"",
-			"end": "\"",
-			"patterns": [
-				{
-					"name": "constant.character.escape.endlesssky",
-					"match": "(<)(.*?)(>)",
-					"captures": {
-						"0": {
-							"name": "meta.bold.example"
-						},
-						"1": {
-							"name": "punctuation.definition.bold.example"
-						},
-						"2": {
-							"name": "markup.bold.example"
-						},
-						"3": {
-							"name": "punctuation.definition.bold.example"
-						}
-					}
-				},
-				{
-					"name": "constant.character.escape.endlesssky",
-					"match": "\\\\."
-				}
-			]
+		"requireValue": {
+			"match": "(?<=\t)(clear|has|not|set) ([a-z-]+ )?(?=[\"`a-zA-Z])",
+			"captures": {
+				"1": { "name": "keyword.control.endlesssky" },
+				"2": { "name": "meta.object-literal.key.endlesssky" }
+			}
 		},
-		"backtickStrings": {
-			"name": "string.quoted.double.endlesssky",
-			"begin": "`",
-			"end": "`",
-			"patterns": [
-				{
-					"name": "constant.character.escape.endlesssky",
-					"match": "(<)(.*?)(>)",
-					"captures": {
-						"0": {
-							"name": "meta.bold.example"
-						},
-						"1": {
-							"name": "punctuation.definition.bold.example"
-						},
-						"2": {
-							"name": "markup.bold.example"
-						},
-						"3": {
-							"name": "punctuation.definition.bold.example"
-						}
-					}
-				},
-				{
-					"name": "constant.character.escape.endlesssky",
-					"match": "\\\\."
-				}
-			]
-		},
-		"numbers": {
-			"name": "constant.numeric",
-			"match": "[-]?(([0-9]*[.][0-9]+)|([0-9]+))"
-		},
-		"operators": {
-			"name": "keyword.operator",
-			"match": "([=]|[+][=]|[-][=]|[+][+]|[-][-]|[<]|[>])"
+		"substitution": {
+			"name": "meta.generic.endlesssky",
+			"match": "(<)([a-zA-Z0-9 -]*?)(>)",
+			"captures": {
+				"0": { "name": "meta.bold.endlesssky" },
+				"1": { "name": "punctuation.definition.bold.endlesssky" },
+				"2": { "name": "markup.bold.endlesssky" },
+				"3": { "name": "punctuation.definition.bold.endlesssky" }
+			}
 		}
 	},
 	"scopeName": "source.endlesssky"

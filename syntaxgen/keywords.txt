@@ -1,248 +1,360 @@
-abort
 acceleration
-accept
 accompany
 account
 action
+actions
+activation requirements
 active
 active cooling
 add
+addend
 afterburner effect
 afterburner energy
 afterburner fuel
 afterburner heat
+afterburner shields
 afterburner thrust
 align
+alignment
+alpha
 ammo
 anchor
-and
+anchor point
 angle
 anti-missile
 appeasing
 apply
+arc
 arrival
 assert
-assist
 assisting
+asteroid mount
+asteroid mount 4
+asteroid mount am
+asteroid mount jd
+asteroid mount small
+asteroid scan efficiency
 asteroid scan power
 asteroids
 atmosphere scan
-atrocity
+atrocities
 attitude toward
 attributes
 automaton
-autosave
+available job
 back
 bar
 bay
 belt
 blast radius
 blocked
-board
+blue
 boarding
 box
 branch
 bribe
-bribe
+bribe threshold
 bunks
+burn damage
+burn protection
 burst count
 burst reload
 button
 call
-capture
 capture attack
 capture defense
 cargo
+cargo scan efficiency
 cargo scan power
 cargo scan speed
 cargo space
 category
 center
-choice
-clear
+changes
 clearance
 cloak
+cloak by mass
+cloak hull protection
+cloak hull threshold
+cloak phasing
+cloak shield protection
+cloaked communication
+cloaked firing
+cloaked regen multiplier
+cloaked repair multiplier
+cloaked scanning
+cloaked shield permeability
 cloaking energy
 cloaking fuel
+cloaking heat
+cloaking hull
+cloaking repair delay
+cloaking shield delay
+cloaking shields
+cluster
+collapsed
 color
 colored
+combat rating
 command
 commodities
 commodity
-complete
+conditions
 confusion
+constant strength
 contents
 conversation
 cooling
 cooling energy
 cooling inefficiency
 core crystal
+corrosion damage
+corrosion resistance
 cost
+count
 coward
 credits
 crew
 crew attack
 crew defense
+crew equivalent
 crystal projector
+custom penalties for
+damage dropoff
+daring
 date
 day
 deadline
-decline
-defer
+death sentence
+debt
+default attitude
+delay
+delayed hull repair rate
+delayed shield energy
+delayed shield generation
+delayed shield heat
 depleted shield delay
 description
-despawn
 destination
-destroy
 dialog
-die
 die effect
 dimensions
-disable
+disabled recovery time
 disables
+discharge damage
+discharge protection
 display name
 disruption damage
+disruption protection
 distance
 drag
+drag reduction
+drop rate
+dropoff modifier
+duration
+economy
+effect
+elapsed
+end
 energy capacity
 energy consumption
+energy damage
 energy generation
+energy protection
+enforces
 engine
 engine capacity
-enter
 entering
+environmental effect
 escort
 evade
 event
+exclusive:
 explode
-fail
+facing
+fade out
 fighers
 fighters
+fill
 final explode
 fine
-fine
 fire effect
+firelight missile capacity
 firing energy
 firing force
 firing fuel
 firing heat
 firing hull
+firing ion
+firing shields
+flagship index
 flame
 flare sound
 flare sprite
-fleeing uninterested
+fleeing
 fleet
+fleet depreciation
+flippable
+flotsam chance
 flotsam sprite
 forbearing
 force protection
+foreign penalties for
+formation
 frame rate
+frame time
 frequency
 friendly disabled hail
 friendly hail
 from
-fuel
+frugal
 fuel capacity
+fuel damage
+fuel generation
+fuel
 galaxy
-gaslining
-give
-goto
+gimbal
 government
-gun
+gravitational
+green
+groups
 gun ports
+gun
 habitable
 hardpoint offset
 hardpoint sprite
+harvested
 harvests
-has
 hazard
 haze
+heat capacity
 heat damage
 heat dissipation
 heat generation
 heat protection
 help
 heroic
+history
 hit effect
 hit force
 homing
 hostile disabled hail
 hostile hail
 hover
-hull
 hull damage
 hull energy
+hull energy multiplier
 hull heat
+hull protection
 hull repair
+hull repair energy
+hull repair multiplier
 hull repair rate
+hull
+hunting
 hyperdrive
 icon
+id
+idle
 if
 illegal
+illegals
 image
 inaccuracy
+inactive
+index
+inertia reduction
 infiltrating
 infrared tracking
 inject
 input
+inscrutable
 installable
 interest
+interface
 invisible
+invisible fence
 ion damage
+ion protection
 ion resistance
 job
 jump
 jump drive
+jump effect
 jump fuel
+jump range
 jump speed
 key
-kill
-label
 landing
+landing message
 landscape
 language
-launch
+launch effect
+launching
+leading
 leak
 left
 licenses
 lifetime
+line
+lingering
 link
+list
 live effect
 load
 location
 log
+logbook
+magnetic nozzle
 map
+map coloring
+map zoom
+mappable
+mark
+marked event changes today
 mass
+max
+merciful
 message
 middle
+min
+minable
+minable damage
 minables
+minelayer capacity
 mining
 minor
 missile strength
+mission
 month
 mortgage
+multimodal armor
+multiplier
 music
 mute
 name
 names
+nanite upgrades
 navigate
 near
 neighbor
 nemesis
-never
 never disabled
+news
 next
 no repeat
-not
+non-blocking
+none
 noun
 npc
 object
-offer
 offset
-on
+operating costs
 opportunistic
+optical jamming
 optical tracking
-or
 outfit
+outfit scan efficiency
 outfit scan power
 outfit scan speed
 outfit space
@@ -251,118 +363,215 @@ outfitter
 outfitters
 outline
 over
+overheat damage rate
+overheat damage threshold
+pacifist
 pad
 parallel
+parked
 partial
 passengers
 payload
 payment
+peaceful
 penalty for
+penetration count
 period
+person
 personality
 phasing
 phrase
+piercer capacity
 piercing
+piercing protection
 pilot
 planet
+planet bribe acceptance hail
+planet bribe rejection hail
 player reputation
+playtime
+plugins
 plunders
 plural
 point
+pointer
+port
 pos
+position
+positions
 power
+previous system
 principal
 priority
-provoke
+prospecting
+provoked on scan
+purchases
 quantum keystone
+quiet
 radar jamming
 radar tracking
 raid
+ramming
 ramscoop
 random
 random angle
 random frame rate
+random hull
 random lifetime
 random spin
+random start frame
 random velocity
+range
 range override
+rating
+reactor upgrades
+recharges
+red
+relative firing shields
+relative hull damage
+relative shield damage
+relay upgrades
 reload
 remnant node
 remove
+repair delay
 repeat
 replace
+reputation
 reputation with
 require
+require outfits
 required crew
 required reputation
+restricted
 reverse engine
 reverse flare sound
 reverse flare sprite
 reverse thrust
 reverse thrusting energy
 reverse thrusting heat
+reversed
+rewind
 right
 ring
+rotatable
 safe
 save
+scale
 scan cargo
 scan interference
 scan outfits
 scene
 score
 scram drive
+scramble protection
+scramble resistance
+scrambling damage
+scrambling resistance
+secretive
 security
+self destruct
+send untranslated hails
+separate possible
 sequence
-set
+series
+services
+shield connection point
 shield damage
+shield delay
 shield energy
+shield energy multiplier
+shield fuel
 shield generation
 shield generation multiplier
 shield heat
+shield protection
 shields
 ship
+ship bribe acceptance hail
+ship bribe rejection hail
 shipyard
 shooting star
 show
 size
+slowing damage
+slowing protection
 slowing resistance
+solar cell
 solar collection
+solar heat
+sort ascending 
+sort descending
+sort type
 sound
+sound category
 source
 spaceport
 spawn
+spike capacity
 spinal mount
+split range
 sprite
+star
+star tail capacity
+starfield density
+start
+start frame
 status
 staying
 stealth
 steering engine
 steering flare sound
 steering flare sprite
+stock
+stock depreciation
 stopover
+storage
 stream
+strength
 string
 submunition
+substitutions
+succeed
 surveillance
+swarming
 swizzle
 system
+system entry method
+system-wide
+tactical scan efficiency
 tactical scan power
+target
+target effect
 term
 test-data
+test
+text
 threshold
 threshold percentage
+throttle control
 thrust
 thrusting energy
+thrusting fuel
 thrusting heat
 thumbnail
+timer
 timid
-to
+tip
+toughness
 tracker capacity
+tracking
+tractor beam
 trade
 travel
+travel destination
+travel restrictions
 tribute
+tribute received
 trigger radius
+triggered actions
 truncate
+trusted
 turn
 turning energy
 turning heat
@@ -370,18 +579,24 @@ turret
 turret mounts
 turret turn
 uncapturable
+uncloaked
 unconstrained
 under
+uninterested
+unique
+universal
 unlink
+unmark
 unplunderable
 unvisit
+uuid
 value
 variant
 velocity
+velocity override
 velocity scale
 vindictive
 visible
-visit
 visited
 visited planet
 waiting
@@ -391,6 +606,9 @@ weapon
 weapon capacity
 width
 wind
+with outfits
 word
+wormhole
 year
 zoom
+zooms
